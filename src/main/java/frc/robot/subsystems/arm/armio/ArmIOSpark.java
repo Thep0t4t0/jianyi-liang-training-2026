@@ -1,5 +1,6 @@
 package frc.robot.subsystems.arm.armio;
 
+import com.revrobotics.REVLibError;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkAbsoluteEncoder;
@@ -20,8 +21,8 @@ public class ArmIOSpark implements ArmIO {
     private SparkAbsoluteEncoder encoder;
     private SparkMaxConfig sparkMaxConfig;
 
-    public ArmIOSpark(int CANID, MotorType motorType) {
-        motor = new SparkMax(CANID, motorType);
+    public ArmIOSpark() {
+        motor = new SparkMax(ArmConstants.CANID, MotorType.kBrushless);
         encoder = motor.getAbsoluteEncoder();
         sparkMaxConfig = new SparkMaxConfig();
         sparkMaxConfig.closedLoop.pid(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD, ClosedLoopSlot.kSlot0);
@@ -48,13 +49,18 @@ public class ArmIOSpark implements ArmIO {
             .warningsPeriodMs(1000);
         }
 
+
+    // how do i implement these methods
+
     @Override
     public void updateInputs(ArmIOInputs inputs) {
-        inputs.armIOData = new ArmIOData();
+        inputs.data = new ArmIOData(
+        );
     }
 
     @Override
-    public void runPercentPower(double percentpower) {
+    public void runPercentPower(double percentPower) {
+        motor.set(percentPower);
     }
 
     @Override

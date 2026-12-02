@@ -14,17 +14,17 @@ import edu.wpi.first.units.measure.Voltage;
 public interface ArmIO {
     public record ArmIOData() {
         public static boolean isConnected;
-        public static Angle position;
-        public static AngularVelocity velocity;
-        public static Voltage appliedVoltage;
-        public static Current current;
-        public static Temperature temperature;
+        public static double position;
+        public static double velocity;
+        public static double appliedVoltage;
+        public static double current;
+        public static double temperature;
 
     }
     
     @AutoLog 
     public class ArmIOInputs {
-        public ArmIOData armIOData;
+        public ArmIOData data;
     }
 
     public void updateInputs(ArmIOInputs inputs);
